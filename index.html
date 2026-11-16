@@ -259,6 +259,20 @@
 
         .featured h3 { margin-top: 18px; font-size: 26px; }
 
+        .title-row { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+        .featured .title-row h3 { margin-top: 0; }
+        .title-icon {
+            flex: none;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--accent);
+            border-radius: 11px;
+            background: rgba(79, 209, 197, 0.08);
+            color: var(--accent);
+        }
+
         /* Framed visual */
         .frame {
             border: 1px solid var(--border);
@@ -636,24 +650,25 @@
             <article class="card featured" id="arcade-servicenow">
                 <div class="featured-copy">
                     <span class="badge">Featured / Merged open source at Arcade</span>
-                    <h3>ServiceNow MCP Server for Arcade</h3>
+                    <div class="title-row">
+                        <span class="title-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0V8z"/><path d="M12 16v5"/></svg>
+                        </span>
+                        <h3>ServiceNow MCP Server</h3>
+                    </div>
                     <p class="desc">
-                        I built a ServiceNow incident management server for Arcade's open source arcade-mcp framework,
-                        so AI agents can create, update, search and close IT tickets. A maintainer reviewed it and
-                        merged it into the main repository (PR #863).
+                        An open source server that lets AI agents manage ServiceNow IT incidents. Reviewed and merged
+                        into Arcade's arcade-mcp repository.
                     </p>
                     <ul class="points">
-                        <li>Six OAuth2 tools: create, update, search, comment, list and change state. The agent never handles a raw token.</li>
-                        <li>Every mutation tool accepts either a raw sys_id or a readable incident number such as INC0001234, which removes a lookup step for the agent.</li>
-                        <li>ServiceNow 401, 403 and 404 responses become plain messages an agent can act on, and the search and list tools support offset pagination.</li>
-                        <li>Wrote an eval suite that scores tool choice and arguments against Claude Sonnet with exact-match and semantic-similarity critics. All six cases pass, after I traced one failure to an ambiguous test prompt and fixed the test.</li>
+                        <li>Six OAuth2 tools to create, update, search, comment on, list and transition incidents.</li>
+                        <li>Accepts a raw ID or a readable number like INC0001234, so agents skip the lookup.</li>
+                        <li>Clear error messages, pagination, and an eval suite passing 6 of 6 cases.</li>
                     </ul>
                     <ul class="tags">
                         <li>Python</li>
                         <li>MCP</li>
                         <li>OAuth2</li>
-                        <li>httpx</li>
-                        <li>ServiceNow REST API</li>
                         <li>LLM evals</li>
                     </ul>
                 </div>
@@ -666,27 +681,19 @@
                                 <a class="btn small primary" href="https://github.com/ArcadeAI/arcade-mcp/pull/863" target="_blank" rel="noopener noreferrer">Merged PR</a>
                             </span>
                         </div>
-                        <div class="lanes" role="img" aria-label="Agent request lane: AI agent, MCP tool call, Arcade OAuth2, ServiceNow REST API. Six tools: create, update, search, comment, list, change state. Quality lane: typed tool signatures, error translation, pagination, six of six evals passing.">
+                        <div class="lanes" role="img" aria-label="An AI agent calls a tool through Arcade OAuth2 to reach the ServiceNow API. Six tools: create, update, search, comment, list, change state.">
                             <div class="lane-label">Agent request</div>
                             <div class="lane">
-                                <span class="node">AI agent</span><span class="arrow" aria-hidden="true">&rarr;</span>
-                                <span class="node">MCP tool call</span><span class="arrow" aria-hidden="true">&rarr;</span>
+                                <span class="node">Agent</span><span class="arrow" aria-hidden="true">&rarr;</span>
                                 <span class="node">Arcade OAuth2</span><span class="arrow" aria-hidden="true">&rarr;</span>
-                                <span class="node end">ServiceNow REST API</span>
+                                <span class="node end">ServiceNow API</span>
                             </div>
                             <div class="lane-bridge">
-                                <span>Six tools: create, update, search, comment, list, change state</span>
-                            </div>
-                            <div class="lane-label">Quality</div>
-                            <div class="lane">
-                                <span class="node">Typed signatures</span><span class="arrow" aria-hidden="true">&rarr;</span>
-                                <span class="node">Error translation</span><span class="arrow" aria-hidden="true">&rarr;</span>
-                                <span class="node">Pagination</span><span class="arrow" aria-hidden="true">&rarr;</span>
-                                <span class="node end">6/6 evals</span>
+                                <span>6 tools: create, update, search, comment, list, change state</span>
                             </div>
                         </div>
                     </div>
-                    <div class="caption-soft">Incident lifecycle for AI agents, merged into ArcadeAI/arcade-mcp</div>
+                    <div class="caption-soft">Merged into ArcadeAI/arcade-mcp (PR #863)</div>
                 </div>
             </article>
 
