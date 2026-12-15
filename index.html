@@ -364,6 +364,13 @@
         .stat b { display: block; font-family: var(--mono); font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--accent); }
         .stat span { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 
+        .stats.compact { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 4px; }
+        .stats.compact .stat { padding: 14px 16px; }
+        .stats.compact .stat b { font-size: 26px; }
+        #tablefind .frame-image[hidden] { display: none; }
+        #tablefind .tabs { overflow-x: auto; }
+        #tablefind .tab { padding: 7px 12px; white-space: nowrap; }
+
         .video-body { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 8px; }
         .video-body > div { flex: 1 1 340px; min-width: 0; }
 
@@ -644,6 +651,63 @@
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
                         scroll to browse
                     </div>
+                </div>
+            </article>
+
+            <article class="card featured" id="tablefind">
+                <div class="featured-copy">
+                    <span class="badge">Featured / Open source</span>
+                    <h3>tablefind: PDF Table Extractor</h3>
+                    <p class="desc">
+                        A Python library that reads tables out of PDFs on one CPU core: 120&times; faster than IBM's
+                        Docling, and just as accurate on three public benchmarks. No GPU, no PyTorch, under 5 MB of models.
+                    </p>
+                    <div class="stats compact">
+                        <div class="stat"><b>120&times;</b><span>faster than Docling, 845 pages a minute</span></div>
+                        <div class="stat"><b>0.898</b><span>accuracy vs Docling's 0.870</span></div>
+                    </div>
+                    <ul class="points">
+                        <li>Finds tables by compression: a table is text that is far cheaper to write as a grid (minimum description length).</li>
+                        <li>Finds columns with Needleman-Wunsch, the DNA alignment algorithm. An empty cell is just a gap.</li>
+                        <li>A 470 KB neural net reads the PDF's layout, never its pixels.</li>
+                    </ul>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>Algorithms</li>
+                        <li>LightGBM</li>
+                        <li>ONNX</li>
+                        <li>Document AI</li>
+                    </ul>
+                </div>
+                <div class="featured-visual">
+                    <div class="frame">
+                        <div class="frame-bar">
+                            <span class="path">tablefind / benchmarks</span>
+                            <span class="actions">
+                                <a class="btn small" href="https://github.com/arunramana/pdf_table_extractor/blob/main/BENCHMARKS.md" target="_blank" rel="noopener noreferrer">Benchmarks</a>
+                                <a class="btn small primary" href="https://github.com/arunramana/pdf_table_extractor" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </span>
+                        </div>
+                        <div class="tabs" role="tablist" aria-label="tablefind benchmark charts">
+                            <button type="button" class="tab" role="tab" id="tab-tf-speed" data-tab="tf-speed" aria-selected="true" aria-controls="panel-tf-speed">Speed</button>
+                            <button type="button" class="tab" role="tab" id="tab-tf-accuracy" data-tab="tf-accuracy" aria-selected="false" aria-controls="panel-tf-accuracy" tabindex="-1">Accuracy</button>
+                            <button type="button" class="tab" role="tab" id="tab-tf-bench" data-tab="tf-bench" aria-selected="false" aria-controls="panel-tf-bench" tabindex="-1">By benchmark</button>
+                            <button type="button" class="tab" role="tab" id="tab-tf-python" data-tab="tf-python" aria-selected="false" aria-controls="panel-tf-python" tabindex="-1">vs Python</button>
+                        </div>
+                        <div class="frame-image" id="panel-tf-speed" role="tabpanel" aria-labelledby="tab-tf-speed">
+                            <img src="assets/tablefind-speed.webp" width="1200" height="675" loading="lazy" alt="Pages per minute on one CPU core: tablefind 845, Docling 7. In fast mode tablefind does 1,111 against OCRia-nano's 280.">
+                        </div>
+                        <div class="frame-image" id="panel-tf-accuracy" role="tabpanel" aria-labelledby="tab-tf-accuracy" hidden>
+                            <img src="assets/tablefind-accuracy.webp" width="1200" height="675" loading="lazy" alt="Table accuracy, average of 3 public benchmarks: tablefind 0.898, Docling 0.870, OCRia-nano 0.848.">
+                        </div>
+                        <div class="frame-image" id="panel-tf-bench" role="tabpanel" aria-labelledby="tab-tf-bench" hidden>
+                            <img src="assets/tablefind-benchmarks.webp" width="1200" height="675" loading="lazy" alt="Accuracy by benchmark. Financial reports: tablefind 0.90, Docling 0.80, OCRia-nano 0.82. Government reports: all 0.90. Geology reports: tablefind 0.90, Docling 0.92, OCRia-nano 0.82.">
+                        </div>
+                        <div class="frame-image" id="panel-tf-python" role="tabpanel" aria-labelledby="tab-tf-python" hidden>
+                            <img src="assets/tablefind-vs-python.webp" width="1200" height="675" loading="lazy" alt="Table accuracy against common Python tools: tablefind 0.87, PyMuPDF 0.59, Camelot 0.45, pdfplumber 0.39.">
+                        </div>
+                    </div>
+                    <div class="caption-soft">Scored with the benchmarks' own code, on the same pages for every tool</div>
                 </div>
             </article>
 
@@ -1036,6 +1100,26 @@
                     });
                 });
             }
+
+            var tfTabs = document.querySelectorAll('#tablefind .tab');
+            var tfSelect = function (name, focus) {
+                tfTabs.forEach(function (t) {
+                    var on = t.dataset.tab === name;
+                    t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    t.tabIndex = on ? 0 : -1;
+                    document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+                    if (on && focus) t.focus();
+                });
+            };
+            tfTabs.forEach(function (t, i) {
+                t.addEventListener('click', function () { tfSelect(t.dataset.tab); });
+                t.addEventListener('keydown', function (e) {
+                    var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tfTabs.length - 1 }[e.key];
+                    if (to === undefined) return;
+                    e.preventDefault();
+                    tfSelect(tfTabs[(to + tfTabs.length) % tfTabs.length].dataset.tab, true);
+                });
+            });
 
             var jump = document.getElementById('float-jump');
             var projects = document.getElementById('projects');
